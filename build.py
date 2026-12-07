@@ -34,8 +34,8 @@ def remittance_offers():
 
 PAGES={}
 def put(slug,title,desc,label,body):PAGES[slug]=(title,desc,label,body)
-def intro(name,msg,mini='Công cụ độc lập · Dành cho người Việt tại Nhật',style='page-header'):
- return f'<header class="{style}"><div class="wrap"><p class="eyebrow">{mini}</p><h1>{name}</h1><p>{msg}</p></div></header>'
+def intro(name,msg,mini='Công cụ độc lập · Dành cho người Việt tại Nhật'):
+ return f'<header class="hero"><div class="wrap"><p class="eyebrow">{mini}</p><h1>{name}</h1><p>{msg}</p></div></header>'
 def article(name,msg,body):
  return intro(name,msg,'Hướng dẫn thực tế · Tiếng Việt')+'<article class="wrap section"><div class="box guide">'+body+'</div></article>'
 def card(badge,h,p,url,label,tool=False):
@@ -46,7 +46,7 @@ def sel(name,options):
  described = f' aria-describedby="{name}-help"' if name in {'period','relation','livelihood','income','documents'} else ''
  return f'<select id="{name}" name="{name}"{described}>'+''.join(f'<option value="{value}">{label}</option>' for value,label in options)+'</select>'
 put('', 'Sổ Tay Việt Nhật | Công cụ Nenkin và thuế Nhật', 'Ước tính Nenkin một lần và tra điều kiện giảm trừ người thân ở Việt Nam. Công cụ không cần tài khoản, có nguồn chính thức Nhật Bản.', 'Trang chủ',
- intro('Tính Nenkin và kiểm tra giảm trừ thuế', 'Ước tính số tiền Nenkin khi rời Nhật hoặc kiểm tra điều kiện khai giảm trừ thuế cho người thân ở Việt Nam.',style='hero')+
+ intro('Tính Nenkin và kiểm tra giảm trừ thuế', 'Ước tính số tiền Nenkin khi rời Nhật hoặc kiểm tra điều kiện khai giảm trừ thuế cho người thân ở Việt Nam.')+
  '<section class="wrap section"><h2>Chọn việc bạn đang cần làm</h2><div class="grid">'+
  card('Nenkin · 脱退一時金','Tính tiền Nenkin nhận một lần','Tách Kokumin và Kōsei. Xem mức ước tính trước thuế, phần giữ lại và số nhận ban đầu.','nenkin/','Mở công cụ Nenkin',tool=True)+
  card('Thuế 2026 · 扶養控除','Kiểm tra giảm trừ người thân','Xem điều kiện theo tuổi, hồ sơ gửi tiền và khoản giảm trừ thu nhập quốc gia.','giam-tru-nguoi-than/','Mở công cụ giảm trừ',tool=True)+
