@@ -1,0 +1,125 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Thai sản, nghỉ chăm con và trợ cấp trẻ em | Sổ Tay Việt Nhật</title><meta name="description" content="Tra cứu tiền hỗ trợ sinh con, trợ cấp nghỉ thai sản, Mama/Papa Ikukyu và Jidō Teate tại Nhật."><meta name="color-scheme" content="light"><meta property="og:title" content="Thai sản, nghỉ chăm con và trợ cấp trẻ em | Sổ Tay Việt Nhật"><meta property="og:description" content="Tra cứu tiền hỗ trợ sinh con, trợ cấp nghỉ thai sản, Mama/Papa Ikukyu và Jidō Teate tại Nhật."><meta property="og:type" content="website"><link rel="icon" type="image/svg+xml" href="../assets/favicon.svg"><link rel="stylesheet" href="../assets/site.css"><script defer src="../assets/config.js"></script><script defer src="../assets/analytics.js"></script><script type="module" src="../assets/app.mjs"></script></head><body><a class="skip" href="#main">Tới nội dung</a><header class="top"><div class="wrap"><a class="brand" href="../"><span class="brand-icon"><img src="../assets/logo.svg" width="18" height="18" alt=""></span> TroCapJP</a><nav aria-label="Điều hướng chính"><a href="../">Trang chủ</a><a href="../nenkin/">Nenkin</a><a href="../giam-tru-nguoi-than/">Giảm trừ</a><a href="../thaisan-ikukyu/" aria-current="page">Thai sản &amp; Ikukyu</a><a href="../gioi-thieu/">Giới thiệu</a></nav></div></header><main id="main"><header class="page-header"><div class="wrap"><p class="eyebrow">Công cụ độc lập · Dành cho người Việt tại Nhật</p><h1>Thai sản và nghỉ chăm con ở Nhật</h1><p>Xem khoản nào liên quan đến gia đình bạn, hỏi ai và cần chuẩn bị gì.</p></div></header><section class="wrap section maternity-v3"><div class="box">
+      <form id="thaisanForm" method="dialog">
+        <p class="note">Các số có sẵn là ví dụ. Kết quả dùng để lập kế hoạch theo thời gian nghỉ đã chọn. Đối chiếu điều kiện, mức trần và số tiền thực tế ở phần công cụ MHLW bên dưới.</p>
+        <h3>Thông tin của Mẹ</h3>
+        <div class="form-group">
+          <label for="momSalary">Lương trước thuế (Gakumen) bình quân tháng của Mẹ (Man yên)</label>
+          <input type="number" id="momSalary" step="0.5" min="0" max="150" value="23">
+          <span class="form-hint">Nếu mẹ không đi làm / nội trợ (phụ thuộc chồng), nhập là 0.</span>
+        </div>
+
+        <div class="form-group">
+          <label class="checkbox-row">
+            <input type="checkbox" id="momShakai" checked>
+            <span>Mẹ tự đóng <strong>Shakai Hoken (Bảo hiểm xã hội)</strong> tại công ty</span>
+          </label>
+        </div>
+
+        <div class="form-group">
+          <label for="momIkukyuMonths">Số tháng Mẹ dự định nghỉ Mama Ikukyu (sau 56 ngày nghỉ thai sản)</label>
+          <select id="momIkukyuMonths">
+            <option value="0">0 tháng (Không nghỉ / Không đóng Koyo Hoken)</option>
+            <option value="6">6 tháng</option>
+            <option value="10" selected>10 tháng (Đến khi bé tròn 1 tuổi)</option>
+            <option value="16">16 tháng (Gia hạn đến 1 tuổi rưỡi)</option>
+            <option value="22">22 tháng (Gia hạn tối đa đến 2 tuổi)</option>
+          </select>
+        </div>
+
+        <hr style="border: 0; border-top: 1px solid var(--border); margin: 22px 0;">
+
+        <h3>Thông tin của Bố (Sango Papa Ikukyu)</h3>
+        <div class="form-group">
+          <label for="dadSalary">Lương trước thuế bình quân tháng của Bố (Man yên)</label>
+          <input type="number" id="dadSalary" step="0.5" min="0" max="150" value="30">
+        </div>
+
+        <div class="form-group">
+          <label for="dadDays">Số ngày Bố dự định nghỉ Sango Papa Ikukyu (trong 8 tuần sau sinh)</label>
+          <select id="dadDays">
+            <option value="0">0 ngày (Bố không nghỉ)</option>
+            <option value="14">14 ngày (2 tuần)</option>
+            <option value="28" selected>28 ngày (Tối đa 4 tuần)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="checkbox-row">
+            <input type="checkbox" id="bothTake14Days">
+            <span><strong>Đã xác nhận đủ điều kiện hưởng khoản bổ sung 13%</strong> (Kiểm tra theo từng người với công ty hoặc Hello Work)</span>
+          </label>
+        </div>
+
+        <hr style="border: 0; border-top: 1px solid var(--border); margin: 22px 0;">
+
+        <div id="extraDaysGroup" class="form-group" hidden>
+          <label for="momExtraDays">Số ngày mẹ được hưởng bổ sung</label>
+          <input type="number" id="momExtraDays" min="0" max="28" step="1" value="0">
+          <label for="dadExtraDays">Số ngày bố được hưởng bổ sung</label>
+          <input type="number" id="dadExtraDays" min="0" max="28" step="1" value="0">
+        </div>
+        <h3>Thông tin Em bé (Tính tiền sinh &amp; Jido Teate)</h3>
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="babyCount">Số lượng bé sinh đợt này</label>
+            <select id="babyCount">
+              <option value="1" selected>1 bé (Sinh đơn)</option>
+              <option value="2">2 bé (Sinh đôi)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="childOrder">Thứ tự của bé đầu tiên trong đợt sinh</label>
+            <select id="childOrder">
+              <option value="1" selected>Con thứ 1</option>
+              <option value="2">Con thứ 2</option>
+              <option value="3">Con thứ 3 trở đi (3.0 man/tháng)</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-full" disabled>Tính tổng trợ cấp Thai sản &amp; Ikukyu</button>
+      </form>
+
+      <div id="thaisanResult" class="result-box" tabindex="-1" role="status" hidden>
+        <div class="result-total-label">Tổng ước tính theo thời gian đã chọn</div>
+        <div id="tsTotal" class="result-total-value">0 円</div>
+        <div id="tsSub" class="result-sub"></div>
+
+        <div class="visual-bar-wrap">
+          <div id="tsVisualBar" class="visual-bar"></div>
+          <div id="tsVisualLegend" class="visual-legend"></div>
+        </div>
+
+        <div id="tsBreakdown" class="result-breakdown"></div>
+
+        <div class="result-actions">
+          <button type="button" id="copyTsBtn" class="btn btn-secondary"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Sao chép kết quả</button>
+          <span id="copyTsFeedback" class="copy-feedback" aria-live="polite"></span>
+        </div>
+      </div>
+    </div></section>
+<script type="module" src="../assets/thaisan.mjs"></script><article class="wrap section maternity-v3"><div class="box maternity-guide">
+<h2>Hướng dẫn theo từng giai đoạn</h2>
+<section><h3>Trước ngày sinh</h3>
+<h4>Tiền hỗ trợ chi phí sinh con (出産育児一時金)</h4>
+<p>Hỏi bệnh viện và đơn vị bảo hiểm y tế về mức áp dụng và phương thức thanh toán trực tiếp. Khi dùng phương thức này, bảo hiểm thanh toán khoản hỗ trợ cho cơ sở y tế và gia đình xử lý phần chênh lệch theo hóa đơn.</p>
+<p><a href="https://www.kyoukaikenpo.or.jp/benefit/childbirth/002/index.html">Kyōkai Kenpo · Hỗ trợ chi phí sinh con</a></p>
+<h4>Trợ cấp nghỉ thai sản của mẹ (出産手当金)</h4>
+<p>Nếu tham gia bảo hiểm y tế qua công việc, hỏi bộ phận nhân sự hoặc đơn vị bảo hiểm về thời gian nghỉ được tính, mức lương chuẩn và khoản lương công ty có trả trong thời gian nghỉ. Chuẩn bị ngày dự sinh và lịch nghỉ dự kiến.</p>
+<p><a href="https://www.kyoukaikenpo.or.jp/benefit/childbirth/001/">Kyōkai Kenpo · Trợ cấp nghỉ thai sản</a></p>
+</section>
+<section><h3>Khi lên lịch nghỉ chăm con</h3>
+<h4>Trợ cấp nghỉ chăm con (育児休業給付金)</h4>
+<p>Cả bố và mẹ có thể hỏi nhân sự hoặc Hello Work về hồ sơ bảo hiểm việc làm và kỳ nghỉ của mình. Khi thử tính, chuẩn bị mức lương trước khi nghỉ, ngày bắt đầu và ngày kết thúc dự kiến của từng người.</p>
+<h4>Nghỉ chăm con ngay sau sinh (産後パパ育休)</h4>
+<p>Nếu bố muốn nghỉ sớm sau khi bé chào đời, hỏi công ty về lịch đăng ký và quyền lợi 出生時育児休業給付金. Ghi riêng ngày nghỉ của bố và ngày mẹ bắt đầu nghỉ chăm con để kiểm tra khoản hỗ trợ bổ sung 出生後休業支援給付金. Khoản bổ sung phụ thuộc vào thời gian nghỉ đủ điều kiện của từng người, tối đa 28 ngày.</p>
+<p><a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000158500.html">MHLW · Hỏi đáp về nghỉ chăm con và trợ cấp</a></p>
+</section>
+<section><h3>Sau khi sinh</h3>
+<h4>Trợ cấp trẻ em (児童手当)</h4>
+<p>Hỏi chính quyền thành phố hoặc quận nơi bạn cư trú về hạn nộp, giấy tờ và cách tính thứ tự con. Nếu khai sinh ở địa phương khác, kiểm tra riêng thủ tục xin trợ cấp tại nơi cư trú.</p>
+<p><a href="https://www.cfa.go.jp/policies/kokoseido/jidouteate">Cơ quan Trẻ em và Gia đình Nhật · Trợ cấp trẻ em</a></p>
+</section>
+<section><h3>Tham khảo cách tính chi tiết</h3>
+<p><a class="action" href="https://shussan.ikukyu-simu.mhlw.go.jp/">Mở công cụ thử tính của Bộ Y tế, Lao động và Phúc lợi Nhật</a></p>
+</section></div></article></main><footer class="foot"><div class="wrap"><strong>Sổ Tay Việt Nhật</strong><p class="muted">Nguồn chính thức, giải thích bằng tiếng Việt. Không phải cơ quan nhà nước hay dịch vụ tư vấn thuế.</p><div><a href="../gioi-thieu/">Giới thiệu</a><a href="../phuong-phap/">Phương pháp &amp; nguồn</a><a href="../quyen-rieng-tu/">Quyền riêng tư</a></div><div id="analytics-choice" hidden><span></span><button data-mode="yes">Đồng ý</button><button data-mode="no">Không / Tắt</button></div></div></footer></body></html>

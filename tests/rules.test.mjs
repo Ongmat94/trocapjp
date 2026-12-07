@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {nenkin,dependent} from '../assets/rules.mjs';
+const n=(months)=>nenkin({kind:'kokumin',period:'2026-04',months});
+const k=(months,average=300000,period='2027-03')=>nenkin({kind:'kosei',period,months,average});
+const tax=(extra)=>dependent({age:58,income:'ok',relation:'yes',livelihood:'yes',documents:'yes',exception:'none',amount:380000,...extra});
+test('Kokumin: mọi bậc chuẩn FY2026 và mốc lẻ',()=>{assert.ok(n(5.75).error);for(let i=1;i<=10;i++){assert.equal(n(i*6).gross,i*53760);assert.equal(n(i*6+5.75).gross,i*53760);}assert.equal(n(119.75).gross,537600);assert.ok(n(120).error);assert.ok(n(12.1).error);});
+test('Kosei: bậc chính thức và tiền giữ lại',()=>{const expected=[150000,330000,480000,660000,810000,990000,1140000,1320000,1470000,1650000];for(let i=0;i<10;i++)assert.equal(k((i+1)*6).gross,expected[i]);assert.deepEqual(k(36),{gross:990000,withheld:202158,net:787842,counted:36,rate:3.3}); assert.equal(k(72).gross,1650000); assert.ok(k(59.5).error); assert.ok(k(36,0).error);});
+test('Từ chối kỳ chưa hỗ trợ',()=>{assert.ok(k(36,300000,'2026-03').error);assert.ok(k(36,300000,'2027-04').error);assert.ok(k(36,300000,'2026-04-01').error);});
+test('Bậc tuổi, thu nhập và trường hợp không thuộc phạm vi',()=>{for(const [age,amount] of [[16,380000],[18,380000],[19,630000],[22,630000],[23,380000],[29,380000],[30,380000],[69,380000],[70,480000]])assert.equal(tax({age}).deduction,amount);assert.equal(tax({age:15}).state,'no');assert.equal(tax({income:'over'}).state,'no');assert.equal(tax({income:'unknown'}).state,'check');assert.equal(tax({relation:'spouse'}).state,'check');});
+test('30–69 tuổi và chứng từ riêng',()=>{assert.equal(tax({amount:379999}).state,'no');assert.equal(tax({amount:NaN}).state,'check');assert.equal(tax({amount:380000}).state,'possible');assert.equal(tax({amount:0,exception:'study'}).state,'possible');assert.equal(tax({amount:0,exception:'disability',documents:'no'}).state,'check');assert.equal(tax({age:29,amount:0}).state,'possible');assert.equal(tax({age:70,amount:0}).state,'possible');});
