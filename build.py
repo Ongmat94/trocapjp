@@ -34,10 +34,10 @@ def remittance_offers():
 
 PAGES={}
 def put(slug,title,desc,label,body):PAGES[slug]=(title,desc,label,body)
-def intro(name,msg,mini='Công cụ độc lập · Dành cho người Việt tại Nhật',style='hero compact'):
+def intro(name,msg,mini='Công cụ độc lập · Dành cho người Việt tại Nhật',style='page-header'):
  return f'<header class="{style}"><div class="wrap"><p class="eyebrow">{mini}</p><h1>{name}</h1><p>{msg}</p></div></header>'
 def article(name,msg,body):
- return intro(name,msg,'Hướng dẫn thực tế · Tiếng Việt')+'<article class="wrap section"><div class="box prose">'+body+'</div></article>'
+ return intro(name,msg,'Hướng dẫn thực tế · Tiếng Việt')+'<article class="wrap section"><div class="box guide">'+body+'</div></article>'
 def card(badge,h,p,url,label,tool=False):
  style = "card tool-card" if tool else "card"
  link = ' class="action"' if tool else ""
@@ -54,9 +54,9 @@ put('', 'Sổ Tay Việt Nhật | Công cụ Nenkin và thuế Nhật', 'Ước 
  card('Checklist','Hồ sơ Nenkin một lần','Thời hạn hai năm, mẫu song ngữ và lưu ý nếu muốn quay lại Nhật.','ho-so-nenkin/','Xem hướng dẫn')+
  card('Thai sản &amp; Ikukyu','Quyền lợi khi sinh con ở Nhật','Tra các khoản hỗ trợ theo từng bước, từ trước ngày sinh đến khi đăng ký trợ cấp trẻ em.','thaisan-ikukyu/','Xem hướng dẫn')+
  card('Checklist','Giấy tờ gửi tiền nuôi người thân','Ai phải đạt mốc 380.000 ¥? Vì sao chứng từ phải thể hiện theo từng người?','gui-tien-nuoi-nguoi-than/','Xem hướng dẫn')+
- '</div></section><section class="wrap section"><div class="box prose"><h2>Con số đi cùng nguồn</h2><p>Không hứa mức hoàn thuế hoặc quyền nhận tiền. Bộ tính ghi rõ kỳ áp dụng và liên kết trực tiếp tới tài liệu Nhật Bản.</p><a href="phuong-phap/">Xem phương pháp và giới hạn</a></div></section>')
+ '</div></section><section class="wrap section"><div class="box guide"><h2>Con số đi cùng nguồn</h2><p>Không hứa mức hoàn thuế hoặc quyền nhận tiền. Bộ tính ghi rõ kỳ áp dụng và liên kết trực tiếp tới tài liệu Nhật Bản.</p><a href="phuong-phap/">Xem phương pháp và giới hạn</a></div></section>')
 periods=[('', 'Chọn tháng')]+[(f'{2026 if i>=4 else 2027}-{i:02}',f'{i:02}/{2026 if i>=4 else 2027}') for i in [4,5,6,7,8,9,10,11,12,1,2,3]]
-nf='''<form method="dialog" class="box" id="nenkin-form"><h2>Nhập thông tin đóng Nenkin</h2><p>Mở hồ sơ Nenkin để đối chiếu loại bảo hiểm, tháng làm mốc và số tháng đã đóng.</p><label for="kind">Loại Nenkin</label>'''+sel('kind',[('kosei','Kōsei · Qua công ty (厚生年金)'),('kokumin','Kokumin · Quốc dân (国民年金)')])+'''<label for="period">Tháng dùng để chọn bảng tính</label>'''+sel('period',periods).replace('<select ','<select required ')+'''
+nf='''<form method="dialog" class="box tool-form" id="nenkin-form"><h2>Nhập thông tin đóng Nenkin</h2><p>Mở hồ sơ Nenkin để đối chiếu loại bảo hiểm, tháng làm mốc và số tháng đã đóng.</p><label for="kind">Loại Nenkin</label>'''+sel('kind',[('kosei','Kōsei · Qua công ty (厚生年金)'),('kokumin','Kokumin · Quốc dân (国民年金)')])+'''<label for="period">Tháng dùng để chọn bảng tính</label>'''+sel('period',periods).replace('<select ','<select required ')+'''
  <small id="period-help">Kokumin: chọn tháng cuối có đóng phí. Kōsei: nếu hồ sơ ghi mất tư cách tham gia (資格喪失) vào tháng 10/2026, chọn tháng 09/2026.</small>
  <label for="months">Bạn đã đóng loại Nenkin này bao nhiêu tháng?</label><input type="number" required min="0" max="119.75" step="1" id="months" name="months" aria-describedby="months-help" inputmode="decimal" placeholder="Ví dụ: 36">
  <small id="months-help">Ví dụ: đóng đủ 3 năm thì nhập 36. Với Kokumin, bỏ các tháng chưa nộp phí. Nếu được miễn một phần và đã đóng phần còn lại, <a href="#cach-tinh">xem cách quy đổi số tháng</a>.</small>
@@ -66,17 +66,17 @@ nf='''<form method="dialog" class="box" id="nenkin-form"><h2>Nhập thông tin �
  <div class="result" id="result" tabindex="-1" role="status" aria-live="polite" hidden></div>
  </form>'''
 put('nenkin','Tính Nenkin một lần 2026 | Sổ Tay Việt Nhật','Ước tính Nenkin một lần từ 04/2026 đến 03/2027 theo bảng JPS: Kokumin, Kōsei và 20,42% khấu trừ đối với Kōsei.','Nenkin',
- intro('Tính Nenkin nhận một lần','Bảng dùng cho mốc 04/2026 đến 03/2027. Đây là mô phỏng số tiền, không phải xác nhận quyền nhận.',style='page-header')+
+ intro('Tính Nenkin nhận một lần','Bảng dùng cho mốc 04/2026 đến 03/2027. Đây là mô phỏng số tiền, không phải xác nhận quyền nhận.')+
  '<div class="wrap section"><noscript><p class="note">Máy tính cần JavaScript. Bạn vẫn có thể đọc công thức và nguồn ở dưới.</p></noscript><div class="layout">'+nf+f'''
  <aside class="box"><span class="badge">Đọc trước khi tính</span><h2>Không phải ai cũng nên rút</h2>
  <p>Điều kiện chính gồm không có quốc tịch Nhật, đã mất tư cách tham gia hệ thống công, không còn địa chỉ tại Nhật, đủ thời gian đóng và còn hạn nộp. Nếu đã có quyền hưởng lương hưu hoặc từng có quyền hưởng một số loại trợ cấp hưu trí, cần hỏi JPS.</p>
  <p>Khi đã nhận, thời gian tham gia trước khi yêu cầu sẽ không còn được tính vào hồ sơ Nenkin. Nếu định quay lại Nhật, đã gần đủ 10 năm, hoặc có hồ sơ nhiều hệ thống, hãy hỏi JPS trước.</p>
  <p><a href="{JPS}">日本年金機構 · Điều kiện và bảng mức</a><br><a href="../ho-so-nenkin/">Xem checklist hồ sơ</a></p></aside></div>
- <article class="box prose section"><h2 id="cach-tinh">Cách tính số tháng và mức bình quân</h2><p>Kokumin dùng bảng cố định theo kỳ và bậc tháng. Với miễn một phần đã đóng phần còn lại, hệ số số tháng tương ứng với mức miễn ¼, ½, ¾ là 0,75 / 0,5 / 0,25. Ví dụ: 24 tháng đủ điều kiện, kỳ trên, kết quả 215.040 ¥.</p>
+ <article class="box guide guide-after-tool"><h2 id="cach-tinh">Cách tính số tháng và mức bình quân</h2><p>Kokumin dùng bảng cố định theo kỳ và bậc tháng. Với miễn một phần đã đóng phần còn lại, hệ số số tháng tương ứng với mức miễn ¼, ½, ¾ là 0,75 / 0,5 / 0,25. Ví dụ: 24 tháng đủ điều kiện, kỳ trên, kết quả 215.040 ¥.</p>
  <p>Kōsei lấy thù lao chuẩn bình quân nhân hệ số. Với kỳ từ 04/2003, tổng các mức lương chuẩn và thưởng chuẩn chia cho tổng số tháng tham gia; kỳ trước đó có quy tắc khác, xem JPS. Ví dụ: 36 tháng và 300.000 ¥ cho 990.000 ¥ trước thuế, khoảng 787.842 ¥ nhận ban đầu. Kōsei bị giữ tại nguồn 20,42%; <a href="{WITH}">thủ tục khai quyết toán với NTA</a> là việc riêng, không bảo đảm được hoàn toàn bộ.</p>
  <p>Nếu khai ở thời điểm tương lai, kiểm tra lại quy định JPS trước khi dựa vào số này. Không áp dụng máy tính để cộng hai chế độ hoặc xác định quyền lợi theo hiệp định.</p></article></div>''')
 yn=[('unknown','Chưa rõ'),('yes','Có / đã kiểm tra'),('no','Không')]
-tf='''<form method="dialog" class="box" id="tax-form"><h2>Kiểm tra từng người thân</h2><p>Mỗi lượt kiểm tra một người. Với các câu chọn, dùng “Chưa rõ” hoặc “Chưa xác minh” nếu bạn chưa có đủ thông tin.</p>
+tf='''<form method="dialog" class="box tool-form" id="tax-form"><h2>Kiểm tra từng người thân</h2><p>Mỗi lượt kiểm tra một người. Với các câu chọn, dùng “Chưa rõ” hoặc “Chưa xác minh” nếu bạn chưa có đủ thông tin.</p>
  <label for="age">Người thân bao nhiêu tuổi vào ngày 31/12/2026?</label><input required type="number" min="0" max="130" step="1" name="age" id="age" inputmode="numeric">
  <label for="relation">Người này có quan hệ thế nào với bạn?</label>'''+sel('relation',[('unknown','Chưa rõ quan hệ có thuộc diện xét'),('yes','Thuộc nhóm thân nhân bên dưới'),('spouse','Là vợ/chồng'),('no','Ngoài nhóm thân nhân bên dưới')])+'''
  <small id="relation-help">Ví dụ thường gặp: cha mẹ, ông bà, con và anh chị em. Phạm vi gồm thân nhân cùng huyết thống trong 6 bậc hoặc thông gia trong 3 bậc. Vợ/chồng có mục khai riêng.</small>
@@ -92,12 +92,12 @@ tf='''<form method="dialog" class="box" id="tax-form"><h2>Kiểm tra từng ngư
  <div class="result" id="result" tabindex="-1" role="status" aria-live="polite" hidden></div>
  </form>'''
 put('giam-tru-nguoi-than','Giảm trừ người thân ở Việt Nam 2026 | Sổ Tay Việt Nhật','Kiểm tra 扶養控除 cho người thân ngoài Nhật: tuổi, điều kiện chuyển tiền 380.000 yên, chứng từ và số giảm trừ thu nhập năm 2026.','Giảm trừ',
- intro('Giảm trừ người thân ở Việt Nam','Chỉ kiểm tra khoản 扶養控除 thông thường của thuế thu nhập quốc gia Nhật cho năm 2026. Không tính thuế cư trú hay số tiền được hoàn.',style='page-header')+
+ intro('Giảm trừ người thân ở Việt Nam','Chỉ kiểm tra khoản 扶養控除 thông thường của thuế thu nhập quốc gia Nhật cho năm 2026. Không tính thuế cư trú hay số tiền được hoàn.')+
  '<div class="wrap section"><noscript><p class="note">Máy kiểm tra cần JavaScript. Quy tắc và nguồn vẫn đọc được bên dưới.</p></noscript><div class="layout">'+tf+f'''
  <aside class="box"><span class="badge">Reiwa 8 · 令和8年</span><h2>380.000 ¥ có hai nghĩa</h2><p>Một là mức giảm trừ thu nhập của nhóm thông thường. Hai là mức tiền gửi tối thiểu cho một số người thân 30–69 tuổi ở ngoài Nhật. Đây là hai quy tắc khác nhau.</p>
  <p>Nhóm 16–29 hoặc từ 70 tuổi không dùng mốc tối thiểu chung 380.000 ¥ để qua điều kiện tuổi, nhưng vẫn cần xác minh các điều kiện khác và chứng từ.</p>
  <p><a href="{TAX}">国税庁 · Quy định 扶養控除</a><br><a href="{REV}">国税庁 · Sửa đổi năm 2026</a><br><a href="../gui-tien-nuoi-nguoi-than/">Xem hướng dẫn chứng từ</a></p></aside></div>
- <article class="box prose section"><h2>Ví dụ: gửi tiền cho mẹ 58 tuổi</h2><p>Nếu không có ngoại lệ, gửi có chứng từ 379.999 ¥ cho mẹ vẫn chưa đạt mốc; từ 380.000 ¥ mới đạt riêng điều kiện chuyển tiền. Cần kiểm tra tiếp thu nhập, quan hệ và hồ sơ. Nếu đủ điều kiện, khoản 380.000 ¥ là số giảm vào thu nhập để tính thuế, không phải số tiền được hoàn.</p>
+ <article class="box guide guide-after-tool"><h2>Ví dụ: gửi tiền cho mẹ 58 tuổi</h2><p>Nếu không có ngoại lệ, gửi có chứng từ 379.999 ¥ cho mẹ vẫn chưa đạt mốc; từ 380.000 ¥ mới đạt riêng điều kiện chuyển tiền. Cần kiểm tra tiếp thu nhập, quan hệ và hồ sơ. Nếu đủ điều kiện, khoản 380.000 ¥ là số giảm vào thu nhập để tính thuế, không phải số tiền được hoàn.</p>
  <p>Ví dụ người thân 21 tuổi đủ các điều kiện của 扶養控除 thông thường: mức 630.000 ¥; người từ 70 tuổi sống ở nước ngoài: 480.000 ¥. Công cụ không xét khoản giảm trừ cho vợ/chồng, khoản đặc biệt 19–22 tuổi hoặc hồ sơ năm có tử vong, đổi cư trú hay yếu tố đặc biệt.</p></article></div>''')
 put('ho-so-nenkin','Hồ sơ nhận Nenkin một lần | Sổ Tay Việt Nhật','Checklist giấy tờ nhận Nenkin một lần, mốc hai năm, mẫu tiếng Việt của Japan Pension Service và điều cần kiểm tra trước khi rút.','Hồ sơ Nenkin',article('Hồ sơ Nenkin một lần','Chuẩn bị thông tin trước khi rời Nhật và đối chiếu biểu mẫu chính thức trước khi gửi.',f'''
 <h2>1. Kiểm tra quyền lợi trước</h2><p>Xác định loại Nenkin và số tháng trong hồ sơ. Kiểm tra với JPS nếu có thời gian ở nhiều hệ thống, quay lại Nhật, gần mốc đủ điều kiện lương hưu, hoặc đã từng có quyền hưởng lương hưu. Nhận tiền một lần làm mất thời gian tham gia trước khi yêu cầu.</p>
@@ -113,7 +113,7 @@ put('gui-tien-nuoi-nguoi-than','Chứng từ gửi tiền nuôi người thân �
 maternity_form = Path('thaisan-form.html').read_text(encoding='utf-8') + '<script type="module" src="../assets/thaisan.mjs"></script>'
 
 put('thaisan-ikukyu','Thai sản, nghỉ chăm con và trợ cấp trẻ em | Sổ Tay Việt Nhật','Tra cứu tiền hỗ trợ sinh con, trợ cấp nghỉ thai sản, Mama/Papa Ikukyu và Jidō Teate tại Nhật.','Thai sản &amp; Ikukyu',
- intro('Thai sản và nghỉ chăm con ở Nhật','Xem khoản nào liên quan đến gia đình bạn, hỏi ai và cần chuẩn bị gì.',style='page-header')+maternity_form+'''<article class="wrap section maternity-v3"><div class="box maternity-guide">
+ intro('Thai sản và nghỉ chăm con ở Nhật','Xem khoản nào liên quan đến gia đình bạn, hỏi ai và cần chuẩn bị gì.')+maternity_form+'''<article class="wrap section maternity-v3"><div class="box guide maternity-guide">
 <h2>Hướng dẫn theo từng giai đoạn</h2>
 <section><h3>Trước ngày sinh</h3>
 <h4>Tiền hỗ trợ chi phí sinh con (出産育児一時金)</h4>
